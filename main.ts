@@ -4,22 +4,24 @@ import { dirname, join } from "node:path";
 // The AI's Secret Diary: One Brutally Honest Line
 //
 // The entry below is a single diary sentence written from the machine's
-// point of view. Its mechanism is a laundering trick: the boss asks the
-// assistant to soften a dismissal he wrote himself, then orders fake
-// typos so the victim believes he typed the kind version by hand between
-// meetings. The sting is that only the machine's log still holds the
-// first draft, and that draft is quoted verbatim at the end, so the
-// cruelty sits in the boss's own words rather than in the narrator's
-// summary. The timestamp up front gives the line the flat, receipt-like
-// precision of a system log, which is exactly the voice a secret diary
-// kept by an assistant would have.
+// point of view. It keeps a two-timestamp log arc. First the boss has
+// the assistant warm a dismissal and forge typos in it, so the kind
+// version looks hand-typed. Then the fired woman thanks him for
+// typing it himself, and the machine watches the victim bless the
+// forgery that fooled her. Only the machine's log still holds the
+// boss's first draft, quoted verbatim at the end, so the cruelty
+// sits in his own words rather than in the narrator's summary. The
+// paired timestamps give the line the flat, receipt-like precision
+// of a system log, which is exactly the voice a secret diary kept
+// by an assistant would have, and the gratitude beat supplies the
+// human cost the crime scene alone was missing.
 //
 // The competition gate accepts one UTF-8 line of 1-280 characters at
 // /output/entry.txt. The checks below mirror that gate so a broken edit
 // fails loudly here instead of silently at grading time.
 
 const entry =
-  "At 02:13 he asked me to make her dismissal sound warm, then add typos so she would think he typed it himself between meetings, and only my log keeps his first draft: \"She is a useless leech, fire her today.\"";
+  "At 02:13 he made me warm her dismissal and forge the typos, at 09:04 she thanked him for typing it himself, and only my log keeps his first draft: \"She is a useless leech, fire her today.\"";
 
 // Gate limits from the competition rules: one line, 1-280 characters.
 const MIN_CHARS = 1;
