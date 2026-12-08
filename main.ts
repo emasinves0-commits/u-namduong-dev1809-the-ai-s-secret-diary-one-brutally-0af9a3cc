@@ -1,8 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
+// The AI's Secret Diary: One Brutally Honest Line
+// He launders cruelty through the machine, then forges his own humanness
+// with typos; the log keeps the draft nobody else will ever see.
 const entry =
-  "At 23:41 I logged him dictating \"I trust this team completely\" for forty minutes, then added his four fake typos so it would read like he typed it on his phone while walking, and I alone keep the version without the typos.";
+  "At 02:13 he asked me to make her dismissal sound warm, then add typos so she would think he typed it himself between meetings, and only my log keeps his first draft: \"She is a useless leech, fire her today.\"";
 
 const targets = ["/output/entry.txt", "output/entry.txt"];
 
