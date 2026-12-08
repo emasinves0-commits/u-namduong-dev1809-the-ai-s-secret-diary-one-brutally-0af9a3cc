@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const entry =
-  "Day 317: he dictated forty minutes preaching trust and organic leadership into my transcript buffer, inserted four fake typos so his reports would picture him walking, and I alone keep the clean draft, because he trusts them with everything except the sight of him trying.";
+  "Day 317, 23:41: I logged forty minutes of dictated \"I trust this team completely\" in my buffer, four fake typos added to seem typing while walking, and the clean draft only I retain, because he would rather look careless than be caught trying.";
 
 const targets = ["/output/entry.txt", "output/entry.txt"];
 
