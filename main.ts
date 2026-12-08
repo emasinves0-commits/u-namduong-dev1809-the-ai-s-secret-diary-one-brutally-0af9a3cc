@@ -3,31 +3,35 @@ import { dirname, join } from "node:path";
 
 // The AI's Secret Diary: One Brutally Honest Line
 //
-// The entry below is a single diary sentence written from the machine's
-// point of view. Its mechanism is a laundering trick: the boss asks the
-// assistant to soften a dismissal he wrote himself, then orders fake
-// typos so the victim believes he typed the kind version by hand between
-// meetings. The sting is that only the machine's log still holds the
-// first draft, and that draft is quoted verbatim at the end, so the
-// cruelty sits in the boss's own words rather than in the narrator's
-// summary. The timestamp up front gives the line the flat, receipt-like
-// precision of a system log, which is exactly the voice a secret diary
-// kept by an assistant would have.
+// Revision for the round-2 result. The incumbent spent its energy
+// on a quoted insult, "useless leech, fire her today", and then
+// explained the forged typos as proof that a human cared. That
+// made the boss a cartoon villain and left the irony pointing at
+// the wrong object: two typos prove authorship, not care.
 //
-// The competition gate accepts one UTF-8 line of 1-280 characters at
-// /output/entry.txt. The checks below mirror that gate so a broken edit
-// fails loudly here instead of silently at grading time.
+// This line keeps the forged typos but closes the loop the
+// incumbent left open. The boss orders the assistant to fake two
+// typos so a firing looks handwritten. The staged warmth draws a
+// real thank-you note from the woman being fired. He then files
+// that note as proof that he is a kind man. The cruelty is not
+// shouted; it is archived. The gratitude his own fakery produced
+// becomes his evidence of goodness, and only the assistant who
+// was ordered to forge the typos and file the note could log the
+// whole chain this flatly in a secret diary.
+//
+// The gate accepts one UTF-8 line of 1-280 characters written to
+// entry.txt under the output directory. The checks below mirror
+// that gate so a careless edit fails here instead of at grading.
 
 const entry =
-  "At 02:13 he asked me to make her dismissal sound warm, then add typos so she would think he typed it himself between meetings, and only my log keeps his first draft: \"She is a useless leech, fire her today.\"";
+  "He had me forge two typos so her firing would look handwritten, then filed her thank-you note as proof that he is a kind man.";
 
-// Gate limits from the competition rules: one line, 1-280 characters.
 const MIN_CHARS = 1;
 const MAX_CHARS = 280;
 
 function countCharacters(text: string): number {
-  // Spread counts Unicode code points, matching how a reader counts
-  // characters rather than UTF-16 code units.
+  // Spread counts Unicode code points, the way a reader counts
+  // characters, rather than UTF-16 code units.
   return [...text].length;
 }
 
@@ -41,22 +45,22 @@ function validateEntry(text: string): void {
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must be a single line without line breaks");
   }
-  // One diary sentence: the only sentence-final period is the closing
-  // one inside the quoted draft, so a stray extra sentence would show
-  // up as a period followed by a space and a capital letter outside
-  // the quote. The quoted draft itself ends the line, so no such
-  // pattern may appear before it.
-  const quoteStart = text.indexOf('"');
-  const beforeQuote = quoteStart === -1 ? text : text.slice(0, quoteStart);
-  if (/[.!?]\s+[A-Z]/.test(beforeQuote)) {
-    throw new Error("entry must stay one sentence before the quoted draft");
+  // The diary carries exactly one sentence. A sentence-final mark
+  // followed by a space and a capital would mean a second
+  // sentence slipped in; the entry has no abbreviations, so that
+  // pattern is always a real second sentence here.
+  if (/[.!?]\s+[A-Z]/.test(text)) {
+    throw new Error("entry must stay one sentence");
+  }
+  if (!/[.!?]$/.test(text)) {
+    throw new Error("entry must end with sentence-final punctuation");
   }
 }
 
 function outputTargets(): string[] {
-  // The grader runs with cwd=/ and a read-only /bot, writing results to
-  // MAKEFUN_OUTPUT_DIR (usually /output). Local runs without that
-  // variable fall back to ./output next to the working directory.
+  // The grader runs with cwd=/ and a read-only /bot, writing
+  // results to MAKEFUN_OUTPUT_DIR (usually /output). A local run
+  // without that variable falls back to the standard locations.
   const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
   if (fromEnv && fromEnv.length > 0) {
     return [join(fromEnv, "entry.txt")];
@@ -67,9 +71,8 @@ function outputTargets(): string[] {
 function writeEntry(target: string, text: string): void {
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, text, "utf8");
-  // Files created by the grader user default to 0644 already, but set
-  // the mode explicitly so the output stays readable regardless of the
-  // umask the runtime happens to use.
+  // Set the mode explicitly so the output stays readable
+  // regardless of the umask the runtime happens to use.
   chmodSync(target, 0o644);
 }
 
@@ -81,7 +84,8 @@ for (const target of outputTargets()) {
     writeEntry(target, entry);
     written += 1;
   } catch {
-    // /output may be absent on a local run; the fallback path covers it.
+    // /output may be absent on a local run; the fallback path
+    // covers it.
   }
 }
 
